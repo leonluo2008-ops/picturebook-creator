@@ -27,3 +27,6 @@ __pycache__/
 
 # 临时验证产物/夹具工作目录（不入库，见 references/notion-ops.md §8）
 scratch/
+
+# 绘本中间产物：不属于 Skill 版本库（2026-12-13 所有者改定）
+/projects/
