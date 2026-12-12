@@ -153,7 +153,7 @@ python scripts/notion_archive.py --word day \
 
 ## §4 归档后独立回读（不信脚本自报）
 
-脚本自报「回读校验通过」只是它自己的口径，交付前用独立脚本再 GET 一次：
+脚本自报「回读校验通过」只是它自己的口径。归档或重写后，按 `executor.md` §1 委派一位不同于写入者的执行者，交付前用独立脚本再 GET 一次并核对结果。底层 GET 不需要指定模型；这项写入验证不等同于独立内容审计；如另行审计归档内容，按 `executor.md` §1、§3 委派给非作者。独立回读命令：
 
 ```bash
 python scripts/notion_verify.py --word <核心词>                # 页数默认 9（封面+8内页）

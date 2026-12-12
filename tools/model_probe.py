@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""model_probe.py —— 委派路由核对（executor.md §3 的一条命令）。
+"""model_probe.py —— DSH 最近会话路由诊断（可选，不是审计验收器）。
 
 读 ~/.dsh/sessions/**/session.v4.jsonl.zstd 会话档里最近 N 个子会话的
 subagent/descriptor（agentProvider / agentModel），与期望值比对。
@@ -8,10 +8,11 @@ subagent/descriptor（agentProvider / agentModel），与期望值比对。
 
 用法：
   python tools/model_probe.py --newest 3                      # 列最近 3 个子会话
-  python tools/model_probe.py --newest 1 --expect "ollama-cloud" "deepseek-v4.1-flash:1017"
-      # 最近 1 个子会话必须是该 provider/model：一致 EXIT=0，不符 EXIT=1
+  python tools/model_probe.py --newest 3 --expect "<provider-id>" "<model-id>"
+      # 最近 N 个会话档中存在相符的子会话：命中 EXIT=0，无命中 EXIT=1
 
 注意：
+  · 最近会话命中不能证明某个指定运行的实际模型，不能单独用于异模型核验。
   · descriptor 在会话档头部 256KB 内，只解这部分，快。
   · 本机 Python 需 zstandard 库；缺库打印 SKIP 退出 2 —— SKIP ≠ 通过，须明示「路由未核」。
   · Windows 下路径含转义目录名，直接 walk 全树即可。
@@ -72,7 +73,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--newest", type=int, default=3, help="看最近 N 个会话档（默认 3）")
     ap.add_argument("--expect", nargs=2, metavar=("PROVIDER", "MODEL"),
-                    help="期望值：最近 --newest 个里必须存在该 provider/model 的子会话（--newest 1 即精确核对）")
+                    help="期望值：最近 --newest 个会话档里必须存在该 provider/model 的子会话；不关联指定运行")
     args = ap.parse_args()
 
     files = newest_session_files(args.newest)
